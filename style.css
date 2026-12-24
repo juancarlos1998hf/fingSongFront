@@ -1,0 +1,407 @@
+:root {
+    --bg-top: #f5fbff;
+    --bg-bottom: #d6ecff;
+    --ink: #091826;
+    --muted: #37516b;
+    --panel: rgba(255, 255, 255, 0.9);
+    --panel-border: rgba(7, 46, 88, 0.15);
+    --accent: #008f8c;
+    --accent-2: #00b2c5;
+    --accent-soft: rgba(0, 178, 197, 0.15);
+    --chord: #005b99;
+    --shadow: 0 20px 60px rgba(13, 31, 57, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    position: relative;
+    overflow: auto;
+    color: var(--ink);
+    font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(165deg, var(--bg-top), var(--bg-bottom));
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+.bg-orb {
+    position: fixed;
+    border-radius: 999px;
+    filter: blur(40px);
+    opacity: 0.45;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.orb-a {
+    width: 280px;
+    height: 280px;
+    background: #6dd3ff;
+    top: -40px;
+    left: -60px;
+}
+
+.orb-b {
+    width: 330px;
+    height: 330px;
+    background: #9de7d9;
+    right: -120px;
+    bottom: -110px;
+}
+
+.bg-grid {
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(rgba(9, 24, 38, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(9, 24, 38, 0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.app-shell {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 18px;
+    padding: 18px;
+    min-height: 100vh;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    box-shadow: var(--shadow);
+    border-radius: 18px;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+    min-height: 0;
+    animation: fade-in 600ms ease;
+}
+
+.sidebar-header,
+.panel-header,
+.form-actions,
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar-header,
+.panel-header {
+    justify-content: space-between;
+}
+
+.sidebar-header {
+    margin-bottom: 16px;
+}
+
+h1,
+h2 {
+    margin: 0;
+}
+
+h1 {
+    font-size: 1.9rem;
+    letter-spacing: 0.3px;
+}
+
+h2 {
+    font-size: 1.2rem;
+}
+
+.subtitle,
+.eyebrow,
+.status-message {
+    color: var(--muted);
+}
+
+.subtitle {
+    margin: 8px 0 0;
+}
+
+.eyebrow {
+    margin: 0 0 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.helper-pill {
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.controls {
+    margin-bottom: 16px;
+}
+
+.controls input,
+.controls button {
+    min-height: 46px;
+}
+
+#buscador,
+.field input,
+.field textarea {
+    width: 100%;
+    border: 1px solid #b9d4ea;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 11px 12px;
+    outline: none;
+}
+
+#buscador:focus,
+.field input:focus,
+.field textarea:focus {
+    border-color: #5bb9f0;
+    box-shadow: 0 0 0 4px rgba(91, 185, 240, 0.22);
+}
+
+button {
+    border: none;
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(1.03);
+}
+
+.secondary-btn {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #b9d4ea;
+}
+
+#listaCanciones {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+}
+
+#listaCanciones li {
+    margin-bottom: 8px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+}
+
+#listaCanciones li:hover {
+    background: rgba(172, 226, 255, 0.36);
+    border-color: #9dd8f5;
+}
+
+#listaCanciones li.active {
+    background: rgba(0, 178, 197, 0.2);
+    border-color: rgba(0, 143, 140, 0.45);
+}
+
+.content-column {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 18px;
+    min-height: 0;
+    align-content: start;
+}
+
+.lyrics-panel,
+.composer-panel {
+    overflow: hidden;
+    animation: fade-up 620ms ease;
+}
+
+.composer-panel {
+    max-height: min(42vh, 520px);
+    overflow: auto;
+}
+
+.lyrics-panel .panel-header,
+.composer-panel .panel-header {
+    padding: 20px 24px 0;
+}
+
+.lyrics {
+    margin: 0;
+    height: calc(100% - 76px);
+    width: 100%;
+    padding: 18px 28px 24px;
+    overflow: auto;
+    white-space: pre;
+    column-width: 600px;
+    column-gap: 46px;
+    font-family: "Courier New", Consolas, monospace;
+    font-size: 1.02rem;
+    line-height: 1.65;
+}
+
+.chord {
+    color: var(--chord);
+    font-weight: bold;
+    background: rgba(88, 192, 255, 0.16);
+    border-radius: 5px;
+    padding: 0 3px;
+}
+
+.song-form {
+    padding: 18px 24px 24px;
+}
+
+.field {
+    display: block;
+    margin-bottom: 14px;
+}
+
+.field span {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.field textarea {
+    min-height: 280px;
+    resize: vertical;
+    white-space: pre;
+    overflow: auto;
+    font-family: "Courier New", Consolas, monospace;
+    line-height: 1.5;
+}
+
+.form-actions {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+.status-message {
+    min-height: 1.4em;
+    margin: 14px 0 0;
+    font-size: 0.95rem;
+}
+
+#verSoloFloating {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 20;
+    border-radius: 999px;
+    display: none;
+    box-shadow: 0 10px 22px rgba(0, 84, 117, 0.28);
+}
+
+.only-lyrics .sidebar,
+.only-lyrics .composer-panel {
+    display: none;
+}
+
+.only-lyrics .app-shell {
+    grid-template-columns: 1fr;
+}
+
+.only-lyrics .content-column {
+    grid-template-rows: 1fr;
+}
+
+.only-lyrics .lyrics-panel {
+    height: calc(100vh - 36px);
+}
+
+.only-lyrics #verSoloFloating {
+    display: inline-block;
+}
+
+@media (max-width: 1100px) {
+    .app-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        max-height: 42vh;
+    }
+
+    .content-column {
+        grid-template-rows: minmax(50vh, auto) auto;
+    }
+
+    .composer-panel {
+        max-height: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .controls,
+    .sidebar-header,
+    .panel-header,
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .lyrics {
+        height: auto;
+        min-height: 50vh;
+        column-width: auto;
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+
+    .field textarea {
+        min-height: 220px;
+    }
+
+    .composer-panel {
+        overflow: visible;
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

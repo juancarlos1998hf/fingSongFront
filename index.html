@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindSong</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <div class="bg-grid"></div>
+
+    <main class="app-shell">
+        <aside class="panel sidebar">
+            <div class="sidebar-header">
+                <div>
+                    <h1>FindSong</h1>
+                    <p class="subtitle">Busca canciones, pega nuevas y genera tu JSON actualizado.</p>
+                </div>
+                <button id="verSolo" type="button">Ver solo</button>
+            </div>
+
+            <div class="controls">
+                <input type="text" id="buscador" placeholder="Buscar canción..." />
+                <button id="descargarJson" type="button" class="secondary-btn">Descargar JSON</button>
+            </div>
+          
+
+            <ul id="listaCanciones"></ul>
+        </aside>
+
+        <section class="content-column">
+            <section class="panel lyrics-panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Vista previa</p>
+                        <h2 id="tituloCancionActual">Selecciona una canción</h2>
+                    </div>
+                </div>
+                <pre id="lyrics" class="lyrics"></pre>
+            </section>
+
+            <section class="panel composer-panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Agregar canción</p>
+                        <h2>Nueva canción</h2>
+                    </div>
+                    <span class="helper-pill">Sin base de datos</span>
+                </div>
+
+                <form id="formNuevaCancion" class="song-form">
+                    <label class="field">
+                        <span>Título</span>
+                        <input type="text" id="nombreCancion" placeholder="Ej. Grande es tu fidelidad" required />
+                    </label>
+
+                    <label class="field">
+                        <span>Letra y acordes</span>
+                        <textarea
+                            id="contenidoCancion"
+                            rows="14"
+                            placeholder="Pega aquí la canción completa. Se respetan espacios, saltos de línea y la alineación de acordes."
+                            spellcheck="false"
+                            wrap="off"
+                            required
+                        ></textarea>
+                    </label>
+
+                    <div class="form-actions">
+                        <button type="submit" id="guardarCancion">Guardar canción</button>
+                        <button type="button" id="limpiarFormulario" class="secondary-btn">Limpiar</button>
+                    </div>
+                    <p id="mensajeEstado" class="status-message" aria-live="polite"></p>
+                </form>
+            </section>
+        </section>
+    </main>
+
+    <button id="verSoloFloating" type="button">Salir</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
