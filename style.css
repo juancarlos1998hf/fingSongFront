@@ -405,3 +405,18 @@ button:hover {
         transform: translateY(0);
     }
 }
+
+
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.espacioSvg {
+    cursor: pointer;
+}
+
+.espacioSvg:hover {
+    color: red;
+}

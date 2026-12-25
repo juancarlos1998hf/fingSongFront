@@ -122,8 +122,11 @@ function mostrarCanciones(listaCanciones) {
 
     listaCanciones.forEach(function (cancion) {
         var li = document.createElement("li");
-        li.innerHTML = escapeHtml(cancion.nombre);
-
+        li.innerHTML = `
+            <span>${escapeHtml(cancion.nombre)}</span>
+            <span class="material-symbols-outlined espacioSvg" data-id="${cancion.idSong}">delete</span>
+            
+        `;
         if (String(cancion.idSong) === String(selectedSongId)) {
             li.className = "active";
         }
@@ -133,6 +136,13 @@ function mostrarCanciones(listaCanciones) {
         };
 
         lista.appendChild(li);
+    });
+    li.querySelector(".espacioSvg").addEventListener("click", async (e) => {
+
+        const li = e.target.closest("li");
+        const id = li.dataset.id;
+
+        await eliminarCancion(id);
     });
 }
 
@@ -319,3 +329,19 @@ if (descargarJsonBtn) {
 }
 
 initCanciones();
+
+
+
+const eliminarCancion = async (id) => {
+    try {
+        const response = await fetch(`API_URL/delete/${id}`, {
+            method: "DELETE"
+        });
+        if (!response.ok) {
+            throw new Error("Error al eliminar la canción");
+        }
+        document.querySelector(`li[data-id="${id}"]`)?.remove();
+    } catch (error) {
+        console.error(error);
+    }
+};
