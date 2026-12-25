@@ -134,15 +134,15 @@ function mostrarCanciones(listaCanciones) {
         li.onclick = function () {
             seleccionarCancion(cancion.idSong);
         };
+        li.querySelector(".espacioSvg").addEventListener("click", async (e) => {
+
+            const li = e.target.closest("li");
+            const id = li.dataset.id;
+
+            await eliminarCancion(id);
+        });
 
         lista.appendChild(li);
-    });
-    li.querySelector(".espacioSvg").addEventListener("click", async (e) => {
-
-        const li = e.target.closest("li");
-        const id = li.dataset.id;
-
-        await eliminarCancion(id);
     });
 }
 
