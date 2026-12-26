@@ -285,6 +285,37 @@ async function actualizarCanciones() {
     }
 }
 
+document.getElementById("actualizarCanciones")?.addEventListener("click", async () => {
+
+    const boton = document.getElementById("actualizarCanciones");
+
+    try {
+
+        boton.disabled = true;
+        boton.textContent = "Actualizando...";
+
+        // Consulta directamente el servicio y reemplaza el caché
+        const canciones = await actualizarCanciones();
+
+        // Actualiza la información visual
+        mostrarCanciones(canciones);
+
+        boton.textContent = "¡Actualizado!";
+
+    } catch (error) {
+
+        alert("No fue posible actualizar las canciones");
+
+        boton.textContent = "🔄 Actualizar canciones";
+
+    } finally {
+
+        boton.disabled = false;
+
+    }
+
+});
+
 
 async function guardarCancion() {
     try {
