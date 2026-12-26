@@ -222,8 +222,47 @@ function leerContenidoArchivo(ruta) {
 
 const API_URL = "https://fingsong.onrender.com/songs";
 
+const CACHE_CANCIONES = "mis_canciones";
+const EXPIRACION_CANCIONES = 5 * 24 * 60 * 60 * 1000; // 5 días
+
 async function obtenerCanciones() {
+
+    const ahora = Date.now();
+
+    // 1. Buscar información guardada
+    const cacheGuardado = localStorage.getItem(CACHE_CANCIONES);
+
+    if (cacheGuardado) {
+
+        const cache = JSON.parse(cacheGuardado);
+
+        // 2. Verificar si todavía está vigente
+        if (ahora - cache.fecha < EXPIRACION_CANCIONES) {
+            console.log("Canciones obtenidas desde LocalStorage");
+            return cache.datos;
+        }
+
+        // 3. Si venció, actualizar en segundo plano
+        console.log("Caché vencido. Actualizando canciones...");
+
+        actualizarCanciones();
+
+        // Mientras tanto, devolver información anterior
+        return cache.datos;
+    }
+
+    // 4. Si no existe caché, consultar el servicio
+    console.log("Consultando canciones desde API...");
+
+    return await actualizarCanciones();
+}
+
+
+// Función para consultar y guardar
+async function actualizarCanciones() {
+
     try {
+
         const response = await fetch(API_URL);
 
         if (!response.ok) {
@@ -232,6 +271,13 @@ async function obtenerCanciones() {
 
         const canciones = await response.json();
 
+        localStorage.setItem(CACHE_CANCIONES, JSON.stringify({
+            datos: canciones,
+            fecha: Date.now()
+        }));
+
+        console.log("Canciones actualizadas en LocalStorage");
+
         return canciones;
 
     } catch (error) {
@@ -239,6 +285,7 @@ async function obtenerCanciones() {
         throw error;
     }
 }
+
 
 async function guardarCancion() {
     try {
