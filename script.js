@@ -268,7 +268,11 @@ async function guardarCancion() {
         console.error("Error:", error);
     }
 }
-document.getElementById("guardarCancion").addEventListener("click", guardarCancion);
+const btnGuardar = document.getElementById("guardarCancion");
+
+if (btnGuardar) {
+    btnGuardar.addEventListener("click", guardarCancion);
+}
 
 function initCanciones() {
     obtenerCanciones().then(function (catalogo) {
