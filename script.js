@@ -124,21 +124,18 @@ function mostrarCanciones(listaCanciones) {
         var li = document.createElement("li");
         li.innerHTML = `
             <span>${escapeHtml(cancion.nombre)}</span>
-            <span class="material-symbols-outlined espacioSvg" data-id="${cancion.idSong}">delete</span>
-            
+            <span class="material-symbols-outlined espacioSvg">delete</span>
         `;
         if (String(cancion.idSong) === String(selectedSongId)) {
             li.className = "active";
         }
-
+        li.setAttribute("data-id", cancion.idSong);
         li.onclick = function () {
             seleccionarCancion(cancion.idSong);
         };
         li.querySelector(".espacioSvg").addEventListener("click", async (e) => {
-
             const li = e.target.closest("li");
             const id = li.dataset.id;
-
             await eliminarCancion(id);
         });
 
@@ -334,7 +331,8 @@ initCanciones();
 
 const eliminarCancion = async (id) => {
     try {
-        const response = await fetch(`API_URL/delete/${id}`, {
+        var a = `${API_URL}/delete/${id}`;
+        const response = await fetch(a, {
             method: "DELETE"
         });
         if (!response.ok) {
