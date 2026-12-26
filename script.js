@@ -200,7 +200,6 @@ function procesarNuevaCancion(event) {
     };
 
     personalizadas.push(nuevaCancion);
-    guardarCancionesPersonalizadas(personalizadas);
     actualizarCatalogo(cancionesBase);
     filtrarCanciones();
     seleccionarCancion(nuevaCancion.idSong);
