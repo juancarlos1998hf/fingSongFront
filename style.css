@@ -243,7 +243,6 @@ button:hover {
 
 .lyrics-panel,
 .composer-panel {
-    overflow: hidden;
     animation: fade-up 620ms ease;
 }
 
